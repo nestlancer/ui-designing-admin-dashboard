@@ -1,136 +1,21 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nestlancer Admin · Client review</title>
-<meta name="description" content="Nestlancer Admin — client review build. A historical snapshot of the admin workspace.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Crect width='32' height='32' rx='8' fill='%230c7963'/%3E%3Cpath d='M9 23V9l8 9.2V9' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M21 23V9' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nestlancer · Admin workspace</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%230b7562'/%3E%3Cpath d='M11 29V11l13 18V11' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
-  :root{
-    --bg:#f4f6f9; --ink:#1a2433; --muted:#54657a; --card:#fff; --line:#dfe6ee;
-    --brand:#0c7963; --brand-dark:#0a5f4e; --brand-tint:#e6f4ef; --radius:12px;
-    --shadow:0 1px 2px rgba(26,36,51,.05), 0 8px 24px rgba(26,36,51,.05);
-  }
-  *{box-sizing:border-box}
-  body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
-  a{color:inherit}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-  header{padding:40px 0 8px}
-  .eyebrow{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);margin:0 0 10px}
-  h1{margin:0 0 10px;font-size:clamp(28px,4vw,42px);line-height:1.1;letter-spacing:-.03em;font-weight:750}
-  .lede{margin:0;max-width:64ch;color:var(--muted);font-size:15px}
-  .hero{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between}
-  .hero-actions{display:flex;gap:10px;flex-wrap:wrap}
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:9px;font-weight:650;font-size:14px;text-decoration:none;border:1px solid transparent;transition:transform .15s ease, background .15s ease}
-  .btn:hover{transform:translateY(-1px)}
-  .btn-primary{background:var(--brand);color:#fff}
-  .btn-primary:hover{background:var(--brand-dark)}
-  .btn-ghost{background:var(--card);border-color:var(--line);color:var(--ink)}
-  .btn-ghost:hover{border-color:var(--brand);color:var(--brand)}
-  .notice{display:flex;gap:10px;align-items:flex-start;margin:22px 0 0;padding:12px 14px;background:var(--brand-tint);border:1px solid #cfe8df;border-radius:10px;color:#0a4f40;font-size:13px}
-  .notice strong{font-weight:700}
-  .section{padding:34px 0 0}
-  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:14px}
-  h2{margin:0;font-size:18px;letter-spacing:-.01em;font-weight:700}
-  .section-head span{font-size:12px;color:var(--muted)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:12px}
-  .card{display:flex;flex-direction:column;gap:5px;padding:15px 15px 16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);text-decoration:none;box-shadow:var(--shadow);transition:border-color .15s ease, transform .15s ease, box-shadow .15s ease}
-  .card:hover{border-color:var(--brand);transform:translateY(-2px);box-shadow:0 4px 12px rgba(26,36,51,.07),0 12px 28px rgba(26,36,51,.07)}
-  .card:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
-  .card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-  .code{font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--brand);background:var(--brand-tint);border-radius:5px;padding:3px 6px}
-  .card h3{margin:2px 0 0;font-size:15px;font-weight:700;letter-spacing:-.01em}
-  .card p{margin:0;font-size:12.5px;line-height:1.45;color:var(--muted)}
-  .arrow{color:var(--brand);font-weight:700;font-size:14px;opacity:.55;transition:opacity .15s ease, transform .15s ease}
-  .card:hover .arrow{opacity:1;transform:translateX(2px)}
-  footer{margin:44px 0 0;border-top:1px solid var(--line);padding:20px 0 34px;color:var(--muted);font-size:12px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
-  footer .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px}
-  @media(max-width:600px){
-    .wrap{padding:0 16px}
-    header{padding:28px 0 4px}
-    .grid{grid-template-columns:1fr}
-    .hero-actions{width:100%}
-    .btn{flex:1;justify-content:center}
-  }
-  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <header>
-    <div class="hero">
-      <div>
-        <p class="eyebrow">Nestlancer Admin</p>
-        <h1>Client review build</h1>
-        <p class="lede">A complete preview of the Nestlancer admin workspace — 25 screens across operations, content, payments and system settings. Open any page to explore the interface.</p>
-      </div>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="F02-dashboard-command-center__V3.html">Open dashboard →</a>
-        <a class="btn btn-ghost" href="F01-auth-login__V4.html">Sign-in screen</a>
-      </div>
-    </div>
-    <div class="notice">
-      <span aria-hidden="true">◷</span>
-      <span><strong>Historical snapshot.</strong> Figures and records are snapshot from 30 October 2026 and are not live. Actions in this preview change local state only — no production connection is made.</span>
-    </div>
-  </header>
-
-  <main>
-    <section class="section" aria-labelledby="overview">
-      <div class="section-head"><h2 id="overview">Overview</h2><span>4 pages</span></div>
-      <div class="grid">
-        <a class="card" href="F02-dashboard-command-center__V3.html"><div class="card-top"><span class="code">F02</span><span class="arrow">→</span></div><h3>Dashboard</h3><p>Command center with queues, priorities and recent activity.</p></a>
-        <a class="card" href="F03-global-search-command-palette__V3.html"><div class="card-top"><span class="code">F03</span><span class="arrow">→</span></div><h3>Global search</h3><p>Search pages, records and integration references from one palette.</p></a>
-        <a class="card" href="F04-pipelines-stage-hub__V2.html"><div class="card-top"><span class="code">F04</span><span class="arrow">→</span></div><h3>Pipelines</h3><p>Stage pipeline for platform-wide triage and handoffs.</p></a>
-        <a class="card" href="F05-pipeline-user-project-hubs__V6.html"><div class="card-top"><span class="code">F05</span><span class="arrow">→</span></div><h3>Client hub</h3><p>One client, every record — user and project hubs with clear data boundaries.</p></a>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="operations">
-      <div class="section-head"><h2 id="operations">Operations</h2><span>13 pages</span></div>
-      <div class="grid">
-        <a class="card" href="F06-contact-inquiries__V1.html"><div class="card-top"><span class="code">F06</span><span class="arrow">→</span></div><h3>Inquiries</h3><p>Split triage for inbound conversations and replies.</p></a>
-        <a class="card" href="F07-notifications-center__V3.html"><div class="card-top"><span class="code">F07</span><span class="arrow">→</span></div><h3>Notifications</h3><p>Inbox spine for operational and system notifications.</p></a>
-        <a class="card" href="F08-requests-triage__V4.html"><div class="card-top"><span class="code">F08</span><span class="arrow">→</span></div><h3>Requests</h3><p>Dense desk for reviewing and routing incoming requests.</p></a>
-        <a class="card" href="F09-quotes-list__V4.html"><div class="card-top"><span class="code">F09</span><span class="arrow">→</span></div><h3>Quotes</h3><p>Ledger of quotes, totals and revenue context.</p></a>
-        <a class="card" href="F10-quote-details-builder__V5.html"><div class="card-top"><span class="code">F10</span><span class="arrow">→</span></div><h3>Quote builder</h3><p>Review choreography for quote line items and totals.</p></a>
-        <a class="card" href="F11-projects-list__V2.html"><div class="card-top"><span class="code">F11</span><span class="arrow">→</span></div><h3>Projects</h3><p>Status desk for every client project and its current state.</p></a>
-        <a class="card" href="F12-project-details-delivery__V2.html"><div class="card-top"><span class="code">F12</span><span class="arrow">→</span></div><h3>Project delivery</h3><p>Delivery casebook with milestones and progress.</p></a>
-        <a class="card" href="F13-payments-money-ops__V4.html"><div class="card-top"><span class="code">F13</span><span class="arrow">→</span></div><h3>Payments</h3><p>Money console for transactions, settlements and verification.</p></a>
-        <a class="card" href="F14-settlement-legal__V4.html"><div class="card-top"><span class="code">F14</span><span class="arrow">→</span></div><h3>Payment settings</h3><p>Settlement, legal and account configuration workbench.</p></a>
-        <a class="card" href="F15-users-directory__V4.html"><div class="card-top"><span class="code">F15</span><span class="arrow">→</span></div><h3>Users</h3><p>Operations register for all platform users.</p></a>
-        <a class="card" href="F16-user-details-safety__V4.html"><div class="card-top"><span class="code">F16</span><span class="arrow">→</span></div><h3>User details</h3><p>Account workbench for safety, roles and permissions.</p></a>
-        <a class="card" href="F17-messages-home__V4.html"><div class="card-top"><span class="code">F17</span><span class="arrow">→</span></div><h3>Messages</h3><p>Operations ledger for the team inbox.</p></a>
-        <a class="card" href="F18-messages-thread__V4.html"><div class="card-top"><span class="code">F18</span><span class="arrow">→</span></div><h3>Message thread</h3><p>Conversation view with participants and context.</p></a>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="content">
-      <div class="section-head"><h2 id="content">Content</h2><span>3 pages</span></div>
-      <div class="grid">
-        <a class="card" href="F19-moderation-queue__V2.html"><div class="card-top"><span class="code">F19</span><span class="arrow">→</span></div><h3>Moderation</h3><p>Context review for flagged messages and moderation history.</p></a>
-        <a class="card" href="F20-analytics-hub__V4.html"><div class="card-top"><span class="code">F20</span><span class="arrow">→</span></div><h3>Analytics</h3><p>Dense board for revenue, users, projects and requests.</p></a>
-        <a class="card" href="F21-content-blog__V3.html"><div class="card-top"><span class="code">F21</span><span class="arrow">→</span></div><h3>Blog</h3><p>Review desk for posts, categories and editorial workflow.</p></a>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="content-ops">
-      <div class="section-head"><h2 id="content-ops">Content &amp; system</h2><span>5 pages</span></div>
-      <div class="grid">
-        <a class="card" href="F22-portfolio-studio__V4.html"><div class="card-top"><span class="code">F22</span><span class="arrow">→</span></div><h3>Portfolio</h3><p>Operations register for case studies and portfolio items.</p></a>
-        <a class="card" href="F23-media-library__V1.html"><div class="card-top"><span class="code">F23</span><span class="arrow">→</span></div><h3>Media library</h3><p>Storage, folders, quarantine and upload review.</p></a>
-        <a class="card" href="F24-system-config__V2.html"><div class="card-top"><span class="code">F24</span><span class="arrow">→</span></div><h3>System configuration</h3><p>Service atlas for health, flags, jobs and templates.</p></a>
-        <a class="card" href="F25-integrations-audit__V4.html"><div class="card-top"><span class="code">F25</span><span class="arrow">→</span></div><h3>Integrations &amp; audit</h3><p>Trust ledger for webhooks, API keys and audit activity.</p></a>
-        <a class="card" href="F01-auth-login__V4.html"><div class="card-top"><span class="code">F01</span><span class="arrow">→</span></div><h3>Sign in</h3><p>Operator authentication and verification screen.</p></a>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <span>© 2026 Nestlancer · Client review build</span>
-    <span class="mono">Historical snapshot · preview data · no production connection</span>
-  </footer>
-</div>
-</body>
-</html>
+:root{--ink:#192b30;--muted:#718185;--green:#0c7964;--line:#e3ebe8;--soft:#f5f8f7}*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#f6f9f8}button,a{font:inherit}button{cursor:pointer}a{text-decoration:none;color:inherit}.layout{display:flex;height:100dvh;overflow:hidden}.sidebar{width:244px;flex:none;background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:10}.brand{height:77px;display:flex;align-items:center;gap:11px;padding:0 23px;border-bottom:1px solid #edf2f0}.logo{height:37px;width:37px;border-radius:11px;background:#0b7562;color:#fff;display:grid;place-items:center;font-weight:800;font-size:22px;letter-spacing:-2px}.brand strong{display:block;font-size:16px;letter-spacing:-.04em}.brand small{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#8b9999;font-weight:700;margin-top:2px}.nav{padding:15px 12px 20px;overflow:auto;flex:1;scrollbar-width:thin}.nav-label{font-size:10px;text-transform:uppercase;letter-spacing:.11em;font-weight:800;color:#a0adaa;margin:20px 11px 8px}.nav-label:first-child{margin-top:4px}.nav a{display:flex;align-items:center;gap:11px;min-height:37px;padding:8px 11px;border-radius:7px;font-size:12.5px;font-weight:600;color:#617370;transition:background .15s,color .15s}.nav a:hover{background:#f3f8f6;color:#156f5e}.nav a.active{background:#e6f4ef;color:#08735c;font-weight:750}.nav svg,.top svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.nav .sub{padding-left:39px;font-size:12px;min-height:32px;font-weight:500}.sidebar-bottom{padding:14px 19px;border-top:1px solid var(--line);display:flex;align-items:center;gap:10px}.avatar{width:33px;height:33px;border-radius:10px;display:grid;place-items:center;background:#dff0e9;color:#08705a;font-size:11px;font-weight:800}.sidebar-bottom strong{display:block;font-size:12px}.sidebar-bottom span{display:block;color:#92a19e;font-size:11px;margin-top:2px}.area{flex:1;min-width:0;display:flex;flex-direction:column}.top{height:77px;flex:none;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;gap:15px}.breadcrumb{display:flex;align-items:center;gap:9px;font-size:12px;color:#9aa8a4;white-space:nowrap}.breadcrumb strong{color:#354d48;font-size:13px}.top-actions{display:flex;align-items:center;gap:11px}.snapshot{display:flex;gap:7px;align-items:center;border:1px solid #dcece5;color:#4a7467;background:#f5fbf8;padding:7px 10px;border-radius:7px;font-size:11px;font-weight:600;white-space:nowrap}.dot{width:6px;height:6px;border-radius:50%;background:#36a97e}.search{border:1px solid #e1eae6;background:white;color:#5b726b;border-radius:8px;padding:8px 11px;display:flex;align-items:center;gap:8px;font-size:12px}.search:hover{border-color:#a5cabb}.key{font-size:10px;background:#f3f6f5;color:#94a29e;padding:2px 5px;border-radius:4px}.frame-wrap{flex:1;min-height:0;position:relative;background:#f6f8f7}.frame{display:block;width:100%;height:100%;border:0;background:#f7f9f8}.footer{height:38px;flex:none;background:#fff;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;font-size:10.5px;color:#8b9a96}.menu{display:none;border:1px solid var(--line);background:#fff;border-radius:8px;color:#365a50;padding:7px}.veil{display:none}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}@media(max-width:760px){.sidebar{position:fixed;inset:0 auto 0 0;transform:translateX(-100%);transition:transform .2s;box-shadow:10px 0 30px #172e281c}.sidebar.open{transform:translateX(0)}.veil.open{display:block;position:fixed;inset:0;background:#132c2580;z-index:9}.menu{display:block}.top{height:64px;padding:0 16px}.breadcrumb span:first-child,.breadcrumb .slash{display:none}.snapshot{display:none}.footer{padding:0 16px}.footer span:last-child{display:none}.search .key{display:none}}
+</style></head><body><div class="layout"><div class="veil" id="veil"></div><aside class="sidebar" id="sidebar" aria-label="Workspace navigation"><div class="brand"><div class="logo" aria-hidden="true">N</div><div><strong>nestlancer</strong><small>Admin workspace</small></div></div><nav class="nav" id="nav" aria-label="Main navigation"></nav><div class="sidebar-bottom"><div class="avatar">NA</div><div><strong>Admin workspace</strong><span>Client preview</span></div></div></aside><div class="area"><header class="top"><button class="menu" id="menu" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="breadcrumb"><span>Workspace</span><span class="slash">/</span><strong id="current">Dashboard</strong></div><div class="top-actions"><div class="snapshot"><span class="dot"></span> Preview data · 30 Oct 2026</div><button class="search" id="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg> Search <span class="key">⌘ K</span></button></div></header><main class="frame-wrap"><iframe class="frame" id="frame" title="Admin workspace page"></iframe></main><footer class="footer"><span>© 2026 Nestlancer · Admin workspace</span><span>Historical snapshot · Preview only, not connected to production</span></footer></div></div>
+<script>
+const pages=[
+['OVERVIEW','Dashboard','F02-dashboard-command-center__V3.html','grid'],['OVERVIEW','Global search','F03-global-search-command-palette__V3.html','search'],['OVERVIEW','Pipelines','F04-pipelines-stage-hub__V2.html','flow'],['OVERVIEW','Client hub','F05-pipeline-user-project-hubs__V6.html','users'],
+['OPERATIONS','Inquiries','F06-contact-inquiries__V1.html','mail'],['OPERATIONS','Notifications','F07-notifications-center__V3.html','bell'],['OPERATIONS','Requests','F08-requests-triage__V4.html','list'],['OPERATIONS','Quotes','F09-quotes-list__V4.html','file'],['OPERATIONS','Quote builder','F10-quote-details-builder__V5.html','sub'],['OPERATIONS','Projects','F11-projects-list__V2.html','folder'],['OPERATIONS','Project delivery','F12-project-details-delivery__V2.html','sub'],['OPERATIONS','Payments','F13-payments-money-ops__V4.html','wallet'],['OPERATIONS','Payment settings','F14-settlement-legal__V4.html','sub'],['OPERATIONS','Users','F15-users-directory__V4.html','users'],['OPERATIONS','User details','F16-user-details-safety__V4.html','sub'],['OPERATIONS','Messages','F17-messages-home__V4.html','message'],['OPERATIONS','Message thread','F18-messages-thread__V4.html','sub'],['OPERATIONS','Moderation','F19-moderation-queue__V2.html','shield'],
+['INSIGHTS & CONTENT','Analytics','F20-analytics-hub__V4.html','chart'],['INSIGHTS & CONTENT','Blog','F21-content-blog__V3.html','file'],['INSIGHTS & CONTENT','Portfolio','F22-portfolio-studio__V4.html','folder'],['INSIGHTS & CONTENT','Media library','F23-media-library__V1.html','image'],
+['SYSTEM','System configuration','F24-system-config__V2.html','settings'],['SYSTEM','Integrations & audit','F25-integrations-audit__V4.html','shield'],['SYSTEM','Sign in','F01-auth-login__V4.html','login']];
+const icons={grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/>',flow:'<path d="M4 6h5M15 6h5M9 6v12M9 12h6M15 12v6"/><circle cx="4" cy="6" r="2"/><circle cx="20" cy="6" r="2"/><circle cx="15" cy="18" r="2"/>',users:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M17 5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-2 7-2 9h16c0-2-2-2-2-9M10 21h4"/>',list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',file:'<path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/>',folder:'<path d="M3 6h7l2 2h9v11H3z"/>',wallet:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M16 12h5M16 12h.01"/>',message:'<path d="M4 4h16v12H8l-4 4z"/>',shield:'<path d="M12 3 20 6v5c0 5-3 8-8 10-5-2-8-5-8-10V6z"/>',chart:'<path d="M4 20h16M6 17v-5M11 17V5M16 17V9"/>',image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 5-5 4 4 3-3 6 5"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',login:'<path d="M14 4h6v16h-6M4 12h12M12 8l4 4-4 4"/>'};
+const nav=document.getElementById('nav'),frame=document.getElementById('frame'),current=document.getElementById('current');let group='';for(const p of pages){if(p[0]!==group){group=p[0];const label=document.createElement('div');label.className='nav-label';label.textContent=group;nav.append(label)}const a=document.createElement('a');a.href='#'+p[2];a.dataset.file=p[2];a.className=p[3]==='sub'?'sub':'';a.innerHTML=(icons[p[3]]?'<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[p[3]]+'</svg>':'')+'<span>'+p[1]+'</span>';nav.append(a)}
+function find(file){return pages.find(p=>p[2]===file)||(file==='F05-pipeline-user-project-hubs__V6-complete.html'?pages[3]:null)}
+function closeNav(){document.getElementById('sidebar').classList.remove('open');document.getElementById('veil').classList.remove('open');document.getElementById('menu').setAttribute('aria-expanded','false')}
+function update(p){current.textContent=p[1];document.title=p[1]+' · Nestlancer Admin';nav.querySelectorAll('a').forEach(a=>{const selected=a.dataset.file===p[2];a.classList.toggle('active',selected);if(selected)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+function go(){let file=decodeURIComponent(location.hash.slice(1))||pages[0][2];let p=find(file)||pages[0];update(p);frame.src=file+'?workspace=1';closeNav()}
+window.addEventListener('hashchange',go);nav.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&location.hash===a.hash){e.preventDefault();closeNav()}});document.getElementById('menu').onclick=()=>{document.getElementById('sidebar').classList.add('open');document.getElementById('veil').classList.add('open');document.getElementById('menu').setAttribute('aria-expanded','true')};document.getElementById('veil').onclick=closeNav;document.getElementById('search').onclick=()=>{location.hash=pages[1][2]};document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();location.hash=pages[1][2]}if(e.key==='Escape')closeNav()});
+frame.addEventListener('load',()=>{try{const doc=frame.contentDocument;const file=decodeURIComponent(frame.contentWindow.location.pathname.split('/').pop());const p=find(file);if(p){const loaded=new URL(frame.contentWindow.location.href);if(!loaded.searchParams.has('workspace')){loaded.searchParams.set('workspace','1');frame.contentWindow.location.replace(loaded.href);return}update(p);if(decodeURIComponent(location.hash.slice(1))!==file)history.replaceState(null,'','#'+file)}doc.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank'||a.hasAttribute('download'))return;const u=new URL(a.href,frame.contentWindow.location.href);const name=decodeURIComponent(u.pathname.split('/').pop());if(u.origin===location.origin&&find(name)&&name!==file){e.preventDefault();u.searchParams.set('workspace','1');frame.src=u.href}});doc.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();location.hash=pages[1][2]}})}catch(e){console.warn('Could not synchronize page navigation',e)}});go();
+</script></body></html>

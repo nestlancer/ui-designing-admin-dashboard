@@ -2,11 +2,11 @@
 
 A self-contained preview of the Nestlancer admin workspace: **25 screens** across overview, operations, content and system settings.
 
-Open `index.html` for the page index, or start with the dashboard.
+Open `index.html` from the static server to enter the unified workspace. The shared sidebar, header and footer stay in place while you navigate the selected screens. Each original page remains available as a standalone HTML file.
 
 ## Run it
 
-The pages are standalone HTML files with all CSS, JS and assets inlined. They work from a static server or directly from disk.
+The pages are standalone HTML files with all CSS, JS and assets inlined. Use a static server for the unified workspace: its embedded pages and navigation rely on same-origin browser access.
 
 ```bash
 cd final-product
@@ -46,7 +46,7 @@ No build step, package install or backend is required.
 | F24 | System configuration | `F24-system-config__V2.html` |
 | F25 | Integrations & audit | `F25-integrations-audit__V4.html` |
 
-`F05-pipeline-user-project-hubs__V6-complete.html` is an alternate, more complete build of the same client hub. Both are included; `index.html` links to the V6 build.
+`F05-pipeline-user-project-hubs__V6-complete.html` is an alternate, more complete build of the same client hub. Both are included; the workspace links to the V6 build. The alternate remains available directly.
 
 ## Data reconciliation
 

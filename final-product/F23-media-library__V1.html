@@ -527,6 +527,17 @@ html.dark.shared-chrome-ready #shared-dashboard-footer {
 @media (max-width: 850px) { html.shared-chrome-ready body { padding-left:0 !important; } }
 
 </style>
+<!-- Unified workspace embedding -->
+<script>if(new URLSearchParams(location.search).has('workspace'))document.documentElement.classList.add('in-workspace');</script>
+<style>
+html.in-workspace body > aside,html.in-workspace body > .layout > aside:first-of-type,html.in-workspace body > .shell > aside:first-of-type,html.in-workspace body > .app > aside:first-of-type,html.in-workspace body > #app > aside:first-of-type,html.in-workspace body > #layout > aside:first-of-type {display:none!important}
+html.in-workspace body > .layout,html.in-workspace body > .shell,html.in-workspace body > .app,html.in-workspace body > #app,html.in-workspace body > #layout {grid-template-columns:minmax(0,1fr)!important;margin-left:0!important;min-width:0!important}
+html.in-workspace body > .app,html.in-workspace body > .shell {margin-left:0!important}
+html.in-workspace main#main > footer,html.in-workspace .workspace > footer,html.in-workspace .main-shell > footer,html.in-workspace body > .app > footer,html.in-workspace .main > footer {display:none!important}
+html.in-workspace.shared-chrome-ready body {padding:0!important}
+html.in-workspace #shared-dashboard-shell,html.in-workspace #shared-dashboard-footer {display:none!important}
+html.in-workspace #drawer-scrim,html.in-workspace #nav-shade,html.in-workspace #shade {display:none!important}
+</style>
 </head>
 <body class="v1">
 <a class="skip" href="#main">Skip to content</a>
